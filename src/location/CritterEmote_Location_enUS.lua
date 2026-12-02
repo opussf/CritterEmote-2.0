@@ -13,6 +13,7 @@ CritterEmote.Location_emotes = {
 		end
 		return self
 	end,
+
 	["Eastern Kingdoms"] = {
 		"wants to visit the hardy dwarves in Dun Morogh and maybe grab a drink at the local tavern.",
 		"would like to stroll through the peaceful vineyards of Elwynn Forest, where the air is filled with the scent of fresh grapes.",
@@ -37,6 +38,8 @@ CritterEmote.Location_emotes = {
 		"would not like to get stuck in a bog in the Swamp of Sorrows, where every step sinks deeper into the mire.",
 		"wants to see the Dark Portal in the Blasted Lands, where the very fabric of reality seems to tear at the edges.",
 		"wants to explore the grand city of Stormwind, where the streets hum with the bustle of adventurers.",
+		"wonders if the green canals of Undercity are supposed to smell like that.",
+		"would like to visit the great dwarven city of Ironforge and listen to the ringing of hammers at the mighty Great Forge.",
 	},
 	["Kalimdor"] = {
 		"wants to visit the peaceful Tauren tribes in Mulgore, where the plains stretch endlessly.",
@@ -134,12 +137,23 @@ CritterEmote.Location_emotes = {
 		"proudly presents a rock as proof of its latest conquest.",
 		"declares the neighborhood under its protection, effective immediately.",
 	},
+	["Eversong Woods"] = {
+		"does not miss the scar running through Eversong Woods.",
+		"thinks the forests of Eversong Woods feel peaceful.",
+	},
+	["Zul'Aman"] = {
+		"thinks the Amani Tribe are nice.",
+		"is fairly certain the trolls of Zul'Aman remember many battles.",
+	},
 	"wants to explore all of Azeroth.",
 	"would like to explore most of the Eastern Kingdoms.",
 	"would like to explore all of Kalimdor.",
 	"is interested in exploring Outlands.",
 	"would like to see the beautiful Pandaria.",
 	"wants to explore Northrend.",
+    "would like to visit Northrend.",
+    "mourns all the loss caused by the Cataclysm.",
+    "wants to build their own garrison in Draenor.",
 	"wants to stay home.",
 	"wants to explore all of Azeroth.",
 	"would like to visit the Eastern Kingdoms.",
@@ -269,5 +283,7 @@ CritterEmote.Location_emotes = {
 	"finds The Jailer in The Maw distasteful",
 	"wonders how the dracthyr were frozen in time.",
 	"flies with dragons on the Dragon Isles.",
+	"thinks every world should have battle pets.",
 }
+
 end
