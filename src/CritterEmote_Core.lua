@@ -123,6 +123,10 @@ function CritterEmote.OnEmote(emote, target)
 		end
 	end
 end
+function CritterEmote.OnKeyDown()
+	CritterEmote.Log(CritterEmote.Debug, "OnKeyDown")
+	print("OnKeyDown")
+end
 function CritterEmote.OnUpdate(elapsed)
 	if CritterEmote_Variables.enabled then
 		if CritterEmote.emoteToSend then
