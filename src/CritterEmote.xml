@@ -4,7 +4,7 @@
       <OnLoad>CritterEmote.OnLoad();self:SetPropagateKeyboardInput(true)</OnLoad>
       <OnUpdate>CritterEmote.OnUpdate(elapsed)</OnUpdate>
       <OnEvent>CritterEmote[event](...)</OnEvent>
-      <OnKeyDown>CritterEmote.OnKeyDown()</OnKeyDown>
+      <OnKeyDown>CritterEmote.OnKeyDown(self)</OnKeyDown>
     </Scripts>
   </Frame>
 </Ui> 

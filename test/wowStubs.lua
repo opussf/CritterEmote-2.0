@@ -510,6 +510,9 @@ Frame = {
 		["SetScript"] = function(self, event, func) end,
 		["SetAttribute"] = function() end,
 
+		["EnableKeyboard"] = function(self, setting) self.keyboardEnabled = setting end,
+		["IsKeyboardEnabled"] = function(self) return self.keyboardEnabled end,
+
 		["SetChecked"] = function() end,
 		["SetText"] = function(self, textIn) self.textValue = textIn; end,
 		["GetText"] = function(self) return( self.textValue ); end,
