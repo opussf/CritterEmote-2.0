@@ -1,5 +1,44 @@
 # Notes
 
+## User events:
+
+
+local pendingEmote, pendingTime
+local EXPIRE = 30 -- seconds; drop stale emotes
+
+local function TrySendPending()
+    if pendingEmote and GetTime() - pendingTime <= EXPIRE then
+        C_ChatInfo.SendChatMessage(pendingEmote, "EMOTE")
+    end
+    pendingEmote = nil
+end
+
+-- Key presses: catch them without swallowing them
+local keyCatcher = CreateFrame("Frame", nil, UIParent)
+keyCatcher:SetPropagateKeyboardInput(true) -- keys still reach the game
+keyCatcher:EnableKeyboard(false)
+keyCatcher:SetScript("OnKeyDown", function(self)
+    TrySendPending()
+    if not InCombatLockdown() then self:EnableKeyboard(false) end
+end)
+
+-- Mouse clicks on the game world
+WorldFrame:HookScript("OnMouseDown", TrySendPending)
+
+function CritterEmote:QueueEmote(text)
+    pendingEmote, pendingTime = text, GetTime()
+    if not InCombatLockdown() then keyCatcher:EnableKeyboard(true) end
+end
+
+
+if IsInInstance() then
+    C_ChatInfo.SendChatMessage(CritterEmote.emoteToSend, "EMOTE")
+else
+    CritterEmote:QueueEmote(CritterEmote.emoteToSend)
+end
+
+
+
 ## Questions
 
 * "slash commands when targeted" means emotes to pet?
