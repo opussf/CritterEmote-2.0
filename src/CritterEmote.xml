@@ -1,9 +1,10 @@
 <Ui xmlns="http://www.blizzard.com/wow/ui/" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:schemaLocation="http://www.blizzard.com/wow/ui/ ..\FrameXML\UI.xsd">
-  <Frame name="CritterEmoteFrame">
+  <Frame name="CritterEmoteFrame" parent="UIParent" enableKeyboard="false">
     <Scripts>
-      <OnLoad>CritterEmote.OnLoad()</OnLoad>
+      <OnLoad>CritterEmote.OnLoad();self:SetPropagateKeyboardInput(true)</OnLoad>
       <OnUpdate>CritterEmote.OnUpdate(elapsed)</OnUpdate>
       <OnEvent>CritterEmote[event](...)</OnEvent>
+      <OnKeyDown>CritterEmote.OnKeyDown(self)</OnKeyDown>
     </Scripts>
   </Frame>
 </Ui> 

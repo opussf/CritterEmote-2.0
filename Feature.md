@@ -1,5 +1,11 @@
 # Features
 
+## 120107 emote problems
+
+https://github.com/amnon89/GearMeter/issues/162
+
+Listen for OnMouseDown, and for OnKeyDown to trigger posting pet emotes behind user events.
+
 ## #2:  %t should be expanded to either the player, or player's target if NOT the pet.
 
 If you target a pet, and the pets does an emote with %t in it, the pet emotes itself.

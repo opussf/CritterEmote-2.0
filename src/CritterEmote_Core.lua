@@ -88,6 +88,7 @@ end
 function CritterEmote.OnLoad()
 	hooksecurefunc(C_ChatInfo, "PerformEmote", CritterEmote.OnEmote)
 	-- CritterEmoteFrame:RegisterEvent("LOADING_SCREEN_DISABLED")
+	WorldFrame:HookScript("OnMouseDown", CritterEmote.OnMouseDown)
 
 	SLASH_CRITTEREMOTE1 = "/ce"
 	SlashCmdList["CRITTEREMOTE"] = CritterEmote.SlashHandler
@@ -123,16 +124,14 @@ function CritterEmote.OnEmote(emote, target)
 		end
 	end
 end
+function CritterEmote.OnKeyDown()
+	CritterEmote.SendPendingEmote()
+end
+function CritterEmote.OnMouseDown()
+	CritterEmote.SendPendingEmote()
+end
 function CritterEmote.OnUpdate(elapsed)
 	if CritterEmote_Variables.enabled then
-		if CritterEmote.emoteToSend then
-			CritterEmote.emoteTimer = CritterEmote.emoteTimer and CritterEmote.emoteTimer + elapsed or elapsed
-			if CritterEmote.emoteTimer > 0.5 then
-				C_ChatInfo.SendChatMessage(CritterEmote.emoteToSend, "EMOTE")
-				CritterEmote.emoteToSend = nil
-				CritterEmote.emoteTimer = nil
-			end
-		end
 		if CritterEmote_Variables.randomEnabled then
 			if (CritterEmote.lastUpdate + CritterEmote.updateInterval < time() and
 					not UnitAffectingCombat("player") ) then
@@ -143,17 +142,28 @@ function CritterEmote.OnUpdate(elapsed)
 		end
 	end
 end
+function CritterEmote.SendPendingEmote()
+	if CritterEmote_Variables.enabled then
+		CritterEmote.Log(CritterEmote.Debug, "SendPendingEmote: ".."emote "..(CritterEmote.emoteToSend and "" or "not ").."queued")
+		if CritterEmote.emoteToSend then
+			C_ChatInfo.SendChatMessage(CritterEmote.emoteToSend, "EMOTE")
+			CritterEmote.emoteToSend = nil
+			CritterEmote.emoteTimer = nil
+		end
+	end
+end
 function CritterEmote.GetTargetPetsOwner()
 	-- this is probably misnamed, should probably be IsPetOwnedByPlayer() and return truthy values.  Though, returning the name would be true.
 	CritterEmote.Log(CritterEmote.Debug, "Call to GetTargetPetsOwner()")
 	if UnitExists("target") and not UnitIsPlayer("target") then
 		local creatureType, creatureTypeCode = UnitCreatureType("target")
 		if creatureTypeCode then
-			CritterEmote.Log(CritterEmote.Debug, "creatureType: "..creatureType.."("..creatureTypeCode..")==? 12 or 14")
+			CritterEmote.Log(CritterEmote.Debug, "creatureType: "..creatureType.."("..creatureTypeCode..")==? 12 or 14: issecret: "..(issecretvalue(creatureTypeCode) and "true" or "false"))
 			if not issecretvalue(creatureTypeCode) and (creatureTypeCode == 12 or creatureTypeCode == 14) then  -- https://warcraft.wiki.gg/wiki/API_UnitCreatureType
 				local tooltipData = C_TooltipInfo.GetUnit("target")
 				if tooltipData and tooltipData.lines then
 					for _, line in ipairs(tooltipData.lines) do
+						CritterEmote.Log(CritterEmote.Debug, _..">"..(line.leftText or "")..":"..(line.rightText or ""))
 						if line.leftText then
 							if string.find(line.leftText, CritterEmote.playerName) then
 								-- this keeps it simple as a find, not a match, and keeps the text returned as the playername from GetUnitName
